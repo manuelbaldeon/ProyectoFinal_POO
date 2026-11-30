@@ -1,0 +1,395 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class Administrador {
+  + getRol() : String
+}
+class AtencionVeterinaria {
+  - cita : Cita
+  - estado : String
+  - diagnostico : String
+  - observaciones : String
+  - tratamiento : String
+  - nombreMascota : String
+  - especieMascota : String
+  - nombreCliente : String
+  - nombreVeterinario : String
+  - nombreServicio : String
+  - historial : String[]
+  - nHistorial : int
+  - medicamentos : UsoMedicamento[]
+  - nMedicamentos : int
+  + iniciar() : void
+  + registrar(String d, String o, String t) : void
+  + agregarMedicamento(Medicamento med, int cantidad) : void
+  + finalizar() : void
+  + cancelar() : void
+  + totalMedicamentos() : double
+}
+class Ave {
+  + calcularDosisSugerida() : double
+  + getEspecie() : String
+}
+class Boleta {
+  + getTipo() : String
+}
+class Cita {
+  - numero : int
+  - mascota : Mascota
+  - veterinario : Veterinario
+  - servicio : Servicio
+  - fecha : String
+  - hora : String
+  - precioPactado : double
+  - duracion : int
+  - atencion : AtencionVeterinaria
+  + getEstado() : String
+  + getAtencion() : AtencionVeterinaria
+  + getInicioMinutos() : int
+  + getFinMinutos() : int
+}
+class Cliente {
+  - telefono : String
+  - correo : String
+  - direccion : String
+  - atencionesFinalizadas : int
+  + actualizar(String telefono, String correo, String direccion) : void
+  + aumentarAtenciones() : void
+  + calcularDescuento(double precio) : double
+}
+class ClienteFrecuente {
+  + calcularDescuento(double precio) : double
+}
+abstract class Comprobante {
+  - numero : int
+  - fecha : String
+  - atencion : AtencionVeterinaria
+  - nombreCliente : String
+  - nombreMascota : String
+  - nombreServicio : String
+  - servicio : double
+  - costoMedicamentos : double
+  - descuentoFrecuente : double
+  - promocion : double
+  - subtotal : double
+  - igv : double
+  - total : double
+  + redondear(double a) : double
+  + getTipo() : String
+  + imprimir() : String
+  + getNombreCliente() : String
+  + getNumero() : int
+  + getFecha() : String
+  + getAtencion() : AtencionVeterinaria
+  + getSubtotal() : double
+  + getIgv() : double
+  + getTotal() : double
+}
+abstract class Empleado {
+  - usuario : String
+  - clave : String
+  + setCuenta(String u, String c) : void
+  + getRol() : String
+  + getUsuario() : String
+}
+class Factura {
+  - ruc : String
+  - razonSocial : String
+  + getTipo() : String
+}
+class Gato {
+  + calcularDosisSugerida() : double
+  + getEspecie() : String
+}
+abstract class Mascota {
+  - codigo : String
+  - nombre : String
+  - raza : String
+  - sexo : String
+  - fechaNacimiento : String
+  - estado : String
+  - peso : double
+  - dueno : Cliente
+  + actualizar(String n, String r, String s, String f, double p, String e, Cliente cliente) : void
+  + setDueno(Cliente c) : void
+  + calcularDosisSugerida() : double
+  + getEspecie() : String
+  + getDueno() : Cliente
+}
+class Medicamento {
+  - codigo : String
+  - nombre : String
+  - vencimiento : String
+  - stock : int
+  - precio : double
+  + actualizar(String n, int cantidad, double p, String fecha) : void
+  + consumir(int cantidad) : void
+  + devolver(int cantidad) : void
+  + estaVencido() : boolean
+}
+class Perro {
+  + calcularDosisSugerida() : double
+  + getEspecie() : String
+}
+abstract class Persona {
+  - dni : String
+  - nombres : String
+  - apellidos : String
+  + getDni() : String
+  + getNombreCompleto() : String
+  + getTipo() : String
+  + setNombres(n : String) : void
+  + setApellidos(a : String) : void
+}
+class Recepcionista {
+  + getRol() : String
+}
+interface Reporte {
+  + columnas() : String[]
+  + generar(Sistema sistema) : Object[][]
+}
+class ReporteClientesFrecuentes {
+  + columnas() : String[]
+  + generar(Sistema s) : Object[][]
+}
+class ReporteIngresos {
+  + columnas() : String[]
+  + generar(Sistema s) : Object[][]
+}
+class ReporteServicios {
+  + columnas() : String[]
+  + generar(Sistema s) : Object[][]
+}
+class ReporteVeterinarios {
+  + columnas() : String[]
+  + generar(Sistema s) : Object[][]
+}
+class Servicio {
+  - codigo : String
+  - nombre : String
+  - precio : double
+  - duracion : int
+  + actualizar(String n, double p, int minutos) : void
+}
+class Sistema {
+  - empleados : Empleado[]
+  - clientes : Cliente[]
+  - mascotas : Mascota[]
+  - servicios : Servicio[]
+  - medicamentos : Medicamento[]
+  - citas : Cita[]
+  - comprobantes : Comprobante[]
+  - numEmpleados : int
+  - numClientes : int
+  - numMascotas : int
+  - numServicios : int
+  - numMedicamentos : int
+  - numCitas : int
+  - numComprobantes : int
+  - correlativoCita : int
+  - correlativoComprobante : int
+  + autenticar(String usuario, String clave) : Empleado
+  + buscarEmpleado(String dni) : Empleado
+  + buscarCliente(String dni) : Cliente
+  + buscarMascota(String codigo) : Mascota
+  + buscarServicio(String codigo) : Servicio
+  + buscarMedicamento(String codigo) : Medicamento
+  + buscarCita(int numero) : Cita
+  + buscarComprobante(int numero) : Comprobante
+  + agregarEmpleado(Empleado e) : void
+  + editarEmpleado(String dni, Empleado nuevo) : void
+  + eliminarEmpleado(String dni) : void
+  + agregarCliente(Cliente c) : void
+  + editarCliente(String dni, String n, String a, String telefono, String correo, String direccion) : void
+  + eliminarCliente(String dni) : void
+  + agregarMascota(Mascota m) : void
+  + eliminarMascota(String codigo) : void
+  + agregarServicio(Servicio s) : void
+  + editarServicio(String codigo, String nombre, double precio, int duracion) : void
+  + eliminarServicio(String codigo) : void
+  + agregarMedicamento(Medicamento m) : void
+  + editarMedicamento(String codigo, String nombre, int stock, double precio, String fecha) : void
+  + eliminarMedicamento(String codigo) : void
+  + crearCita(String codigoMascota, String dniVet, String codigoServicio, String fecha, String hora) : Cita
+  + iniciarAtencion(int numero, Veterinario v) : void
+  + registrarAtencion(int numero, Veterinario v, String diagnostico, String observaciones, String tratamiento) : void
+  + utilizarMedicamento(int numero, Veterinario v, String codigo, int cantidad) : void
+  + cancelarCita(int numero) : void
+  + editarMascota(codigo : String, nombre : String, raza : String, sexo : String, fecha : String, peso : double, estado : String, dueno : Cliente) : void
+  + finalizarAtencion(numero : int, v : Veterinario, tipo : String, promocion : double, ruc : String, razonSocial : String) : Comprobante
+}
+class UsoMedicamento {
+  - medicamento : Medicamento
+  - cantidad : int
+  - precioAplicado : double
+  - nombreAplicado : String
+  + getImporte() : double
+}
+class VentanaLogin {
+  - sistema : Sistema
+  - txtUsuario : JTextField
+  - txtClave : JPasswordField
+}
+class VentanaPrincipal {
+  - sistema : Sistema
+  - sesion : Empleado
+  - configurarRol() : void
+  - abrir(ventana : JFrame) : void
+}
+class Veterinario {
+  - disponible : boolean
+  + isDisponible() : boolean
+  + setDisponible(boolean d) : void
+  + getRol() : String
+}
+class JFrame
+class Dato
+class AppPatitasFelices
+Persona <|-- Empleado
+Persona <|-- Cliente
+Cliente <|-- ClienteFrecuente
+Empleado <|-- Administrador
+Empleado <|-- Recepcionista
+Empleado <|-- Veterinario
+Mascota <|-- Perro
+Mascota <|-- Gato
+Mascota <|-- Ave
+Comprobante <|-- Boleta
+Comprobante <|-- Factura
+Reporte <|.. ReporteServicios
+Reporte <|.. ReporteIngresos
+Reporte <|.. ReporteVeterinarios
+Reporte <|.. ReporteClientesFrecuentes
+Cliente "1" <-- "0..*" Mascota : dueño
+Cita "*" --> "1" Mascota
+Cita "*" --> "1" Veterinario
+Cita "*" --> "1" Servicio
+Cita *-- AtencionVeterinaria
+AtencionVeterinaria *-- UsoMedicamento
+UsoMedicamento --> Medicamento
+Comprobante --> AtencionVeterinaria
+Sistema o-- Empleado
+Sistema o-- Cliente
+Sistema o-- Mascota
+Sistema o-- Servicio
+Sistema o-- Medicamento
+Sistema o-- Cita
+Sistema o-- Comprobante
+VentanaPrincipal --> Sistema
+VentanaLogin --> Sistema
+VentanaLogin --|> JFrame
+VentanaPrincipal --|> JFrame
+AppPatitasFelices ..> VentanaLogin
+AppPatitasFelices ..> Sistema
+VentanaLogin ..> VentanaPrincipal
+VentanaPrincipal --> Empleado
+GestionModulo ..> Reporte
+
+
+class JDialog
+class GestionModulo {
+  - sistema : Sistema
+  - sesion : Empleado
+  - modulo : String
+  - tabla : JTable
+  + actualizar() : void
+  + ejecutarSeguro(accion : String) : void
+}
+class FormulariosDatos
+class DatosFormulario
+GestionModulo --> Sistema
+GestionModulo --> Empleado
+GestionModulo ..> FormulariosDatos
+class HistorialClinicoIU
+HistorialClinicoIU --|> JFrame
+VentanaPrincipal ..> HistorialClinicoIU
+HistorialClinicoIU --> GestionModulo
+class ListaAtencionesIU
+ListaAtencionesIU --|> JFrame
+VentanaPrincipal ..> ListaAtencionesIU
+ListaAtencionesIU --> GestionModulo
+class ListaCitasIU
+ListaCitasIU --|> JFrame
+VentanaPrincipal ..> ListaCitasIU
+ListaCitasIU --> GestionModulo
+class ListaClientesIU
+ListaClientesIU --|> JFrame
+VentanaPrincipal ..> ListaClientesIU
+ListaClientesIU --> GestionModulo
+class ListaComprobantesIU
+ListaComprobantesIU --|> JFrame
+VentanaPrincipal ..> ListaComprobantesIU
+ListaComprobantesIU --> GestionModulo
+class ListaEmpleadosIU
+ListaEmpleadosIU --|> JFrame
+VentanaPrincipal ..> ListaEmpleadosIU
+ListaEmpleadosIU --> GestionModulo
+class ListaMascotasIU
+ListaMascotasIU --|> JFrame
+VentanaPrincipal ..> ListaMascotasIU
+ListaMascotasIU --> GestionModulo
+class ListaMedicamentosIU
+ListaMedicamentosIU --|> JFrame
+VentanaPrincipal ..> ListaMedicamentosIU
+ListaMedicamentosIU --> GestionModulo
+class ListaServiciosIU
+ListaServiciosIU --|> JFrame
+VentanaPrincipal ..> ListaServiciosIU
+ListaServiciosIU --> GestionModulo
+class ReporteClientesIU
+ReporteClientesIU --|> JFrame
+VentanaPrincipal ..> ReporteClientesIU
+ReporteClientesIU --> GestionModulo
+class ReporteIngresosIU
+ReporteIngresosIU --|> JFrame
+VentanaPrincipal ..> ReporteIngresosIU
+ReporteIngresosIU --> GestionModulo
+class ReporteServiciosIU
+ReporteServiciosIU --|> JFrame
+VentanaPrincipal ..> ReporteServiciosIU
+ReporteServiciosIU --> GestionModulo
+class ReporteVeterinariosIU
+ReporteVeterinariosIU --|> JFrame
+VentanaPrincipal ..> ReporteVeterinariosIU
+ReporteVeterinariosIU --> GestionModulo
+class FacturacionIU
+FacturacionIU --|> JDialog
+FormulariosDatos ..> FacturacionIU
+FacturacionIU --> DatosFormulario
+class RegistroAtencionIU
+RegistroAtencionIU --|> JDialog
+FormulariosDatos ..> RegistroAtencionIU
+RegistroAtencionIU --> DatosFormulario
+class RegistroCitaIU
+RegistroCitaIU --|> JDialog
+FormulariosDatos ..> RegistroCitaIU
+RegistroCitaIU --> DatosFormulario
+class RegistroClienteIU
+RegistroClienteIU --|> JDialog
+FormulariosDatos ..> RegistroClienteIU
+RegistroClienteIU --> DatosFormulario
+class RegistroEmpleadoIU
+RegistroEmpleadoIU --|> JDialog
+FormulariosDatos ..> RegistroEmpleadoIU
+RegistroEmpleadoIU --> DatosFormulario
+class RegistroMascotaIU
+RegistroMascotaIU --|> JDialog
+FormulariosDatos ..> RegistroMascotaIU
+RegistroMascotaIU --> DatosFormulario
+class RegistroMedicamentoIU
+RegistroMedicamentoIU --|> JDialog
+FormulariosDatos ..> RegistroMedicamentoIU
+RegistroMedicamentoIU --> DatosFormulario
+class RegistroServicioIU
+RegistroServicioIU --|> JDialog
+FormulariosDatos ..> RegistroServicioIU
+RegistroServicioIU --> DatosFormulario
+class RegistroUsoMedicamentoIU
+RegistroUsoMedicamentoIU --|> JDialog
+FormulariosDatos ..> RegistroUsoMedicamentoIU
+RegistroUsoMedicamentoIU --> DatosFormulario
+class PruebaIndividualIU {
+  + crearSistema() : Sistema
+}
+PruebaIndividualIU ..> Sistema
+@enduml

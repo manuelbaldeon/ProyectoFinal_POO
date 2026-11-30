@@ -1,0 +1,57 @@
+PRUEBAS DE LA VERSIÓN MODELO / VISTA
+Compilación de fuentes con JDK 21, -source 8 -target 8: exitosa.
+24 archivos .form: XML y correspondencia de eventos/componentes/ejes verificados.
+24 diseños Swing GroupLayout: validación de tamaño preferido en modo sin pantalla.
+13 tablas por módulo y asociación de campos de edición: verificadas.
+Pendiente: abrir los formularios en la pestaña Design de Apache NetBeans
+y realizar una prueba visual de la aplicación. El entorno de prueba no
+dispone de un servidor gráfico ni de Apache NetBeans.
+
+REGRESIÓN DEL MODELO:
+OK: Login tres roles
+OK: Credenciales incorrectas
+OK: DNI empleado duplicado
+OK: Usuario repetido
+OK: DNI cliente duplicado
+OK: Campo obligatorio
+OK: Tres especies registradas
+OK: Cita correlativa/programada
+OK: Cruce veterinario
+OK: Fuera de horario
+OK: Mascota inexistente
+OK: No disponible
+OK: Vencimiento
+OK: Stock insuficiente
+OK: Descuento de stock
+OK: Factura sin RUC
+OK: Boleta, subtotal e IGV
+OK: Historial de estados
+OK: Bloqueo de finalizada
+OK: Categoría frecuente al finalizar quinta
+OK: Descuento siguiente atención
+OK: Cuatro reportes
+OK: Edición inválida no cambia cliente
+OK: Promoción NaN
+OK: Promoción infinita
+OK: Promoción mayor a 100
+OK: Atención sigue abierta tras facturación inválida
+OK: Registro de diagnóstico inválido
+OK: Diagnóstico conservado
+OK: Servicio inválido
+OK: Servicio conservado
+OK: Medicamento inválido
+OK: Medicamento conservado
+OK: Mascota inválida
+OK: Mascota conservada
+OK: Comprobante conserva nombre original
+OK: Historial conserva nombre original
+OK: Factura con RUC y promoción
+OK: Cancelación e inventario
+TOTAL verificaciones correctas: 39
+
+
+ACTUALIZACIÓN: EJECUCIÓN INDIVIDUAL
+24 métodos main públicos y estáticos verificados en las clases compiladas.
+Datos ficticios de prueba creados correctamente y separados del inicio normal.
+39 verificaciones de regresión del modelo aprobadas nuevamente.
+La apertura visual en NetBeans queda pendiente (entorno sin pantalla).
