@@ -1,7 +1,6 @@
 PROYECTO FINAL - PROGRAMACIÓN ORIENTADA A OBJETOS 2026-2
 CLÍNICA VETERINARIA PATITAS FELICES
-VERSIÓN AJUSTADA A LOS EJEMPLOS DE CLASE
-===============================================
+
 
 ABRIR EN NETBEANS
 1. Extraer el archivo ZIP en una carpeta.
